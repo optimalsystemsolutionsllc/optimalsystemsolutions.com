@@ -83,9 +83,10 @@ h1 em { font-style: normal; color: var(--navy); }
   font-weight: 600; text-decoration: none; font-size: 1rem; border: 1.5px solid var(--navy);
   transition: transform .15s ease, background .15s ease;
 }
-.btn-primary { background: var(--navy); color: var(--on-navy); }
+.btn-primary { background: var(--navy); color: var(--on-navy); box-shadow: 0 3px 0 var(--green); }
 .btn-ghost { color: var(--navy); background: transparent; }
-.btn:hover { transform: translateY(-1px); }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary:hover { box-shadow: 0 5px 0 var(--green); }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
 
 /* Seats panel */
@@ -110,19 +111,26 @@ h2.sec { font-family: var(--f-display); font-stretch: 110%; font-weight: 800; fo
 .sec-head p { color: var(--muted); margin: 0; max-width: 36em; }
 
 .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
-.svc { padding-block: 26px; border-top: 1px solid var(--line); }
+.svc { padding-block: 26px; border-top: 1px solid var(--line); border-top-width: 2px; transition: border-top-color .2s ease, transform .2s ease; }
+.svc:hover { border-top-color: var(--green); transform: translateY(-2px); }
+.svc-icon { width: 36px; height: 36px; color: var(--green); margin-bottom: 14px; display: block; stroke-width: 2; }
 .svc h3 { font-family: var(--f-display); font-stretch: 105%; font-size: 1.25rem; margin: 0 0 8px; }
 .svc p { margin: 0 0 14px; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
 .chips li { font-family: var(--f-mono); font-size: 0.78rem; padding: 4px 9px; border-radius: 4px; background: var(--navy-soft); color: var(--navy); }
+@media (prefers-reduced-motion: reduce) { .svc { transition: none; } .svc:hover { transform: none; } }
 
 /* Background */
-.bg-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; align-items: start; }
-.figure { font-family: var(--f-display); font-stretch: 125%; font-weight: 900; font-size: clamp(4.5rem, 11vw, 7.5rem); line-height: 0.9; color: var(--green); letter-spacing: -0.03em; }
-.figure-cap { font-family: var(--f-mono); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 10px; }
+.bg-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 48px; align-items: start; }
+.headshot-wrap { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.headshot { width: 100%; max-width: 380px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 28px rgba(11, 58, 115, 0.14); position: relative; z-index: 1; }
+.headshot-wrap::before { content: ""; position: absolute; top: 16px; left: 16px; width: 100%; max-width: 380px; aspect-ratio: 1 / 1; border-radius: 12px; background: var(--green); opacity: 0.18; z-index: 0; }
+.headshot-stat { font-family: var(--f-display); font-stretch: 115%; font-weight: 800; color: var(--green); font-size: 1.1rem; margin-top: 4px; }
+.figure-cap { font-family: var(--f-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .bio p { margin: 0 0 16px; max-width: 38em; }
-.bio ul { margin: 8px 0 0; padding-left: 1.1em; color: var(--muted); }
-.bio li { margin-bottom: 6px; }
+.bio ul { margin: 8px 0 0; padding-left: 1.1em; color: var(--muted); list-style: none; }
+.bio li { margin-bottom: 8px; position: relative; padding-left: 22px; }
+.bio li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 12px; height: 2px; background: var(--green); border-radius: 2px; }
 
 /* Contact */
 .contact { background: var(--navy); color: var(--on-navy); border-radius: 12px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; margin-block: 72px 40px; border-top: 0; }
@@ -143,6 +151,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
   .hero { gap: 40px; padding-block: 32px 56px; }
   .services { grid-template-columns: 1fr; }
   .nav-links { display: none; }
+  .headshot, .headshot-wrap::before { max-width: 300px; }
 }
 @media (max-width: 520px) {
   .brand img { width: 64px; height: 64px; }
@@ -208,21 +217,25 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
       </div>
       <div class="services">
         <div class="svc">
+          <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           <h3>NetSuite customization with SuiteScript</h3>
           <p>Custom scripts that fill the gaps standard NetSuite leaves, built to be stable, documented, and easy for whoever maintains them next.</p>
           <ul class="chips"><li>SuiteScript 2.1</li><li>Suitelets</li><li>Map/Reduce</li><li>RESTlets</li><li>Custom records</li></ul>
         </div>
         <div class="svc">
+          <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="3" y1="20" x2="21" y2="20"/></svg>
           <h3>Dashboard design that drives adoption</h3>
           <p>Dashboards built around each role's daily work, so people see what they need the moment they log in. When NetSuite is easier to use, people actually use it.</p>
           <ul class="chips"><li>Role-based dashboards</li><li>Saved searches</li><li>SuiteQL</li><li>KPIs</li></ul>
         </div>
         <div class="svc">
+          <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
           <h3>Inventory accuracy</h3>
           <p>Find where counts drift and why, then fix the process and the system together so the numbers in NetSuite match what's on the shelf.</p>
           <ul class="chips"><li>Cycle counting</li><li>Bin management</li><li>WMS integration</li><li>Reconciliation</li></ul>
         </div>
         <div class="svc">
+          <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg>
           <h3>Full audit and recommendations</h3>
           <p>A clear-eyed review of your existing systems and the processes around them, with a prioritized list of findings and practical recommendations to clean up workarounds, close gaps, and get more from what you already pay for.</p>
           <ul class="chips"><li>Systems audit</li><li>Process review</li><li>Script audits</li><li>Prioritized findings</li></ul>
@@ -232,9 +245,10 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
 
     <section id="background" aria-labelledby="bg-h">
       <div class="bg-grid">
-        <div>
-          <div class="figure">18</div>
-          <div class="figure-cap">Years in NetSuite</div>
+        <div class="headshot-wrap">
+          <img class="headshot" src="images/steve.jpg" alt="Steve Smithwick, founder of Optimal System Solutions" width="380" height="380">
+          <div class="headshot-stat">18 years in NetSuite</div>
+          <div class="figure-cap">Based in North Georgia</div>
         </div>
         <div class="bio">
           <h2 class="sec" id="bg-h" style="margin-bottom:18px">Steve Smithwick, founder</h2>
