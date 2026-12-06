@@ -57,17 +57,17 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
 
 /* Nav */
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 18px; text-decoration: none; }
-.brand img { width: 88px; height: 88px; }
-.wordmark { font-family: var(--f-mark); font-weight: 800; line-height: 1; letter-spacing: 0.01em; font-size: 1.9rem; color: var(--navy); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand img { width: 56px; height: 56px; }
+.wordmark { font-family: var(--f-mark); font-weight: 800; line-height: 1; letter-spacing: 0.01em; font-size: 1.4rem; color: var(--navy); }
 .wordmark span { display: block; color: var(--green); }
 .nav-links { display: flex; gap: 22px; font-size: 0.95rem; }
 .nav-links a { text-decoration: none; color: var(--muted); }
 .nav-links a:hover { color: var(--ink); }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; padding-block: 56px 72px; }
+.hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: start; padding-block: 24px 64px; }
 .hero > * { min-width: 0; }
 .eyebrow { font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); margin: 0 0 18px; }
 h1 {
@@ -148,14 +148,14 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
 
 @media (max-width: 860px) {
   .hero, .sec-head, .bg-grid, .contact { grid-template-columns: 1fr; }
-  .hero { gap: 40px; padding-block: 32px 56px; }
+  .hero { gap: 40px; padding-block: 24px 48px; }
   .services { grid-template-columns: 1fr; }
   .nav-links { display: none; }
   .headshot, .headshot-wrap::before { max-width: 300px; }
 }
 @media (max-width: 520px) {
-  .brand img { width: 64px; height: 64px; }
-  .brand { gap: 12px; }
+  .brand img { width: 48px; height: 48px; }
+  .brand { gap: 10px; }
   .wordmark { font-size: 1.3rem; }
 }
 @media (max-width: 420px) {
